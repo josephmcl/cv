@@ -1,0 +1,314 @@
+% !TeX program = xelatex
+% Compile with XeLaTeX:  latexmk -xelatex cv.tex
+\documentclass[10pt]{article}
+
+%% ---------------------------------------------------------------- Page
+%% bp is the PostScript/PDF point that Pages uses (72 per inch).
+\usepackage[
+  letterpaper, left=122.2bp, right=33.8bp,
+  top=62.9bp, textheight=690.5bp,
+  headheight=12bp, headsep=2.2bp, footskip=0bp,
+]{geometry}
+\setlength{\topskip}{10bp}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+
+%% ---------------------------------------------------------------- Fonts
+%% Looks in ./fonts/ first (handy for Overleaf), then in your Mac's font folder.
+\usepackage{fontspec}
+\newcommand{\cvfontdir}{/Users/joseph/Library/Fonts/}
+\IfFileExists{fonts/AkzidenzGroteskBE-Regular.otf}
+  {\renewcommand{\cvfontdir}{fonts/}}{}
+
+% Body: Akzidenz-Grotesk BE
+\IfFileExists{\cvfontdir AkzidenzGroteskBE-Regular.otf}{%
+  \setmainfont{AkzidenzGroteskBE-Regular.otf}[
+    Path       = \cvfontdir,
+    BoldFont   = AkzidenzGroteskBE-Bold.otf,
+    ItalicFont = AkzidenzGroteskBE-It.otf,
+    Ligatures  = {TeX, NoCommon}]%
+}{%
+  \PackageWarningNoLine{cv}{Akzidenz-Grotesk not found; using TeX Gyre Heros}%
+  \setmainfont{texgyreheros-regular.otf}[
+    BoldFont   = texgyreheros-bold.otf,
+    ItalicFont = texgyreheros-italic.otf,
+    Ligatures  = {TeX, NoCommon}]%
+}
+
+% Name and section labels: ITC Avant Garde Gothic
+% \cvloadfont{\command}{first choice}{second choice}{fallback}
+\newcommand{\cvloadfont}[4]{%
+  \IfFileExists{\cvfontdir #2}{\newfontface#1{#2}[Path=\cvfontdir]}{%
+  \IfFileExists{\cvfontdir #3}{\newfontface#1{#3}[Path=\cvfontdir]}{%
+    \PackageWarningNoLine{cv}{"#2" not found; using #4}%
+    \newfontface#1{#4}}}}
+\cvloadfont{\cvnamefont}
+  {ITC Avant Garde Gothic Book Regular.otf}
+  {ITC Avant Garde Gothic Book.otf}
+  {texgyreadventor-regular.otf}
+\cvloadfont{\cvlabelfont}
+  {ITC Avant Garde Gothic Medium.otf}
+  {ITC Avant Garde Gothic Medium Regular.otf}
+  {texgyreadventor-regular.otf}
+
+\renewcommand{\normalsize}{\fontsize{10bp}{12.2bp}\selectfont}
+\normalsize
+
+%% ---------------------------------------------------------------- Spacing
+\newlength{\cvgutter}     \setlength{\cvgutter}{8bp}       % label to text
+\newlength{\cvindent}     \setlength{\cvindent}{14.4bp}    % hanging indent, bullets
+\newlength{\cvsectionsep} \setlength{\cvsectionsep}{5.2bp} % above a section
+\newlength{\cventrysep}   \setlength{\cventrysep}{3bp}     % between short entries
+\newlength{\cvjobsep}     \setlength{\cvjobsep}{11bp}      % between jobs
+\newlength{\cvservicesep} \setlength{\cvservicesep}{1.1bp} % between service lines
+
+\usepackage{enumitem}
+\newlist{cvbullets}{itemize}{1}
+\setlist[cvbullets]{
+  label={\raisebox{2.4bp}{\fontsize{7bp}{7bp}\selectfont\textbullet}},
+  leftmargin=\cvindent, labelwidth=\cvindent, labelsep=0pt, align=left,
+  nosep, before={\fontsize{10bp}{11bp}\selectfont\raggedright},
+  beginpenalty=10000, midpenalty=10000}
+
+% Never hyphenate words; stretch spaces instead
+\hyphenpenalty=10000
+\tolerance=9999
+\emergencystretch=2em
+\interlinepenalty=10000   % keep each entry on one page
+\frenchspacing
+
+%% ---------------------------------------------------------------- Section labels
+%% When a section runs over a page break, "Section / (cont.)" is set
+%% in the margin of the next page automatically.
+\makeatletter
+\newcommand{\cvcurrent}{}
+\DeclareRobustCommand{\cvlabel}[1]{\leavevmode
+  \llap{{\cvlabelfont #1}\hspace{\cvgutter}}}
+\DeclareRobustCommand{\cvcontinued}[1]{%
+  \cvlabel{#1}\raisebox{-12.2bp}[0pt][0pt]{\cvlabel{(cont.)}}}
+\newcommand{\cvmark}{\markright{\cvcontinued{\cvcurrent}}}
+\newcommand{\cvsection}[1]{\par
+  \removelastskip\addpenalty{-100}\vspace{\cvsectionsep}%
+  \gdef\cvcurrent{#1}%
+  \cvlabel{#1}\markright{}\par\nobreak}
+\def\ps@cv{\let\@mkboth\@gobbletwo
+  \def\@oddhead{\rightmark\hfil}\let\@evenhead\@oddhead
+  \let\@oddfoot\@empty \let\@evenfoot\@empty}
+\makeatother
+\pagestyle{cv}
+
+%% ---------------------------------------------------------------- Entries
+% \cvrow{left}{right}: one line, right part flush with the margin
+\newcommand{\cvrow}[2]{\noindent\cvmark #1\hfill\mbox{#2}\par}
+
+% \cvitem{left}{right}: a row with a little space after it
+\newcommand{\cvitem}[2]{\cvrow{#1}{#2}\addvspace{\cventrysep}}
+
+% \cvpub{text}: justified, hanging indent
+\newcommand{\cvpub}[1]{{\noindent\cvmark
+  \hangindent=\cvindent \hangafter=1 #1\par}\addvspace{\cventrysep}}
+
+% \cvdegree{degree}{field, school}{dates}{details}
+\newcommand{\cvdegree}[4]{%
+  \cvrow{\textbf{#1}, #2.}{#3.}\nobreak
+  {\leftskip=\cvindent \rightskip=0pt plus 1fil \noindent #4\par}%
+  \addvspace{\cventrysep}}
+
+% \begin{cvjob}{title}{employer}{dates}{location} \item ... \end{cvjob}
+\newenvironment{cvjob}[4]
+  {\cvrow{\textbf{#1}, #2.}{#3.}\nobreak\vspace{1bp}\nobreak
+   #4.\par\nobreak\begin{cvbullets}}
+  {\end{cvbullets}\addvspace{\cvjobsep}}
+
+% \cvservice{role}{what}{dates}[location]
+\NewDocumentCommand{\cvservice}{m m m o}{%
+  \cvrow{\textbf{#1}, #2.}{#3.}%
+  \IfValueT{#4}{\nobreak\vspace{\cvservicesep}\nobreak #4.\par}%
+  \addvspace{\cvservicesep}}
+
+\newcommand{\Ongoing}{\textbf{Ongoing}}
+
+%% ---------------------------------------------------------------- Links
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Joseph McLaughlin -- CV}, pdfauthor={Joseph McLaughlin}}
+
+%% ================================================================ Content
+\begin{document}
+
+\vspace*{-60.4bp}
+{\cvnamefont\fontsize{22bp}{22bp}\selectfont Joseph McLaughlin\par}
+\vspace{2.8bp}
+Computer science PhD candidate.\par
+\vspace{9.8bp}
+\cvlabel{Contact}\hfill
+\href{mailto:josephmcl@protonmail.ch}{josephmcl@protonmail.ch}\hspace{19bp}%
+\href{https://joseph.computer}{joseph.computer}\hspace{19bp}%
+\href{https://github.com/josephmcl}{github.com/josephmcl}\hfill\null\par
+\vspace{13bp}
+
+\cvsection{Publications}
+
+\cvpub{\textbf{McLaughlin J.}, Choi J., \textbf{Error-Explicit Low-Precision
+  Factorizations for Iterative Refinement}. High-Accuracy Computing on
+  Low-Precision Hardware (HCLH'26), SC26: The International Conference for High
+  Performance Computing, Networking, Storage and Analysis. Chicago, IL, USA.
+  2026 November 15---20.}
+
+\cvpub{\textbf{McLaughlin J.}, Erickson B., Choi J., \textbf{A Task Parallel
+  Algorithm for Fast Hybridized PDE Solvers.} 32nd International European
+  Conference on Parallel and Distributed Computing (Euro-Par 2026), Pisa, Italy,
+  24---28 August, 2026.}
+
+\cvpub{\textbf{McLaughlin J.}, Choi J., Durairajan R., \textbf{×Grid: A
+  Location-oriented Topology Design for LEO Satellites.} LEO-NET 2023---1st
+  International Workshop on LEO Networking and Communication at ACM MobiCom 2023,
+  Madrid, Spain, 2---3 October, 2023}
+
+\cvpub{\textbf{McLaughlin, J.}, Young M., Rockcastle S., \textbf{Fine-grained
+  measurement of the indoor built environment with robotic vacuum cleaners},
+  BS2021---17th International Conference of the International Building Performance
+  Simulation Association. Bruges, 1---3 September, 2021}
+
+\cvpub{Flores J., Fuentes R., \textbf{McLaughlin, J.}, Novitzky K., Schofield S.,
+  Springel A., Tal S., \textbf{Pipeline Trees - An Auxiliary Tool in the Creation
+  of Time Series Pipelines}, ITISE2021, International Conference on Time Series
+  and Forecasting, 19---21 July, 2021}
+
+\cvsection{Technical Work}
+
+\cvpub{\textbf{McLaughlin J.}, The Role of Matrix Structure on PDE Solver
+  Performance, Technical report (Area Exam for advancement to candidacy),
+  University of Oregon, December 4, 2025.}
+
+\cvpub{\textbf{McLaughlin J.}, A high performance characterization of hybridized
+  PDEs, Technical report (Directed Research Project), University of Oregon,
+  December 10, 2023.}
+
+\cvpub{\textbf{McLaughlin J.}, Scoping study: high-efficiency X-ray sources for
+  STARBRIGHT. Lawrence Livermore National Laboratory (LLNL) internal audience,
+  publicized 2023 September 12.}
+
+\cvsection{Education}
+
+\cvdegree{PhD}{Computer Science, University of Oregon}{September 2021 --- \Ongoing}
+  {Advised by Jee W. Choi. Focus in parallel algorithms, heterogenous computing,
+   numerical methods.}
+
+\cvdegree{MS}{Computer Science, University of Oregon}{June 2021}
+  {Focus in parallel algorithms, autonomous sensing, compiler design.\\
+   Thesis: Analysis of a mobile computing system for indoor environmental monitoring.}
+
+\cvdegree{BS}{Computer Science, University of Oregon}{June 2017}
+  {Focus in compilers, high-performance computing, computer graphics.}
+
+\cvsection{Appointments}
+
+\begin{cvjob}{Student Researcher}{Sandia National Laboratories}
+             {January 2023 --- September 2025}{Remote}
+  \item Researched multi-precision floating point optimizations for dense tensor
+        decomposition methods.
+  \item Designed and implemented tensor decomposition methods on GPU tensor cores.
+\end{cvjob}
+
+\begin{cvjob}{Intern Research Appointee}{Los Alamos National Laboratories}
+             {June 2024 --- August 2024}{Remote}
+  \item Optimized scientific software for the Department of Energy's newest
+        supercomputer, El Capitan.
+  \item Designed performance models for scientific applications for
+        state-of-the-art chip designs.
+  \item Achieved a 50\% speedup on El Capitan and a 2x speedup conventional
+        discreet GPUs.
+\end{cvjob}
+
+\begin{cvjob}{Intern Research Appointee}{Lawrence Livermore National Laboratories}
+             {June 2023 --- September 2023}{Livermore, California}
+  \item Implemented numerical ALE models targeting X-ray ground-coupling for
+        asteroid defence applications.
+  \item Determined optimal conditions of experimental parameters in X-ray
+        ground-coupling simulations and proposed new directions for future models.
+  \item Conducted and presented research on the runtime performance of particular
+        numerical methods.
+  \item Researched Monte Carlo methods for uncertainty quantification supporting
+        ongoing initiatives.
+\end{cvjob}
+
+\begin{cvjob}{Intern Research Appointee}{NASA Langley Research Center}
+             {May 2022 --- January 2023}{Remote}
+  \item Built high-performance C and CUDA code in support of the ongoing NASA
+        Artemis mission and future Mars missions.
+  \item Achieved 20x runtime performance improvements over existing C code
+        utilizing high-performance computing cluster resources.
+\end{cvjob}
+
+\cvsection{Awards}
+
+\cvrow{Phillip Seeley Graduate Fellowship, University of Oregon.}{June 2026.}
+\cvrow{Lorry I. Lokey Interdisciplinary Science Dissertation Award, University of
+  Oregon.}{January 2026.}
+\cvrow{XCP Parallel Computing Fellow, Los Alamos National Laboratories.}{June 2024.}
+\cvrow{David Moursund Graduate Scholarship, Univeristy of Oregon.}{April 2023.}
+
+\cvsection{Teaching}
+
+\cvitem{\textbf{Instructor.} CS 410 \textit{Computational Science}, University of
+  Oregon.}{March 2026.}
+\cvitem{\textbf{Instructor.} CS 330 \textit{C/C++}, University of Oregon.}{March 2023.}
+\cvpub{\textbf{Teaching Assistant} for CS 415 Operating Systems; CS 330 C/C++;\\
+  CS 313 Software development; CS 210 Introduction to programming;\\
+  CS 111 Web development.}
+
+\cvsection{Mentoring}
+
+\cvrow{\textbf{Post-bacc Research Advisor} for Willow Holton.}{March 2026 --- \Ongoing.}
+\begin{cvbullets}
+  \item Supervised by Prof. Jee Choi.
+\end{cvbullets}
+\addvspace{\cventrysep}
+\cvrow{\textbf{Undergrad Research Advisor} for Trevor Robbins.}{March 2026 --- \Ongoing.}
+\begin{cvbullets}
+  \item Supervised by Prof. Jee Choi.
+\end{cvbullets}
+
+\cvsection{Professional}
+
+\begin{cvjob}{Senior Software Engineer}{Kayhan Space}
+             {March 2020 --- November 2021}{Remote}
+  \item Bootstrapped an initial software product on a team of two, including
+        frontend/backend APIs, database models, and high-performance simulation
+        software.
+  \item Deployed software product on AWS with Kubernetes and through a Gitlab CI/CD.
+  \item Implemented high-performance simulations of satellite orbits in C++ and CUDA.
+  \item Interviewed and onboarded candidates for engineering roles.
+\end{cvjob}
+
+\begin{cvjob}{Software Engineer}{Datalogic}
+             {September 2017 --- September 2019}{Eugene, Oregon}
+  \item Maintained software for a USB driver by addressing bugs, implementing
+        additional features.
+  \item Coordinated sprint planning in a small team within a sprint planning framework.
+  \item Evaluated customer needs and built prototype products as part of a
+        new-product development group.
+\end{cvjob}
+
+\cvsection{Service}
+
+\cvservice{Reviewer}{ACM Transactions on Architecture and Code Optimization (TACO)}
+  {May 2026}
+\cvservice{Co-organizer}{Reading group; topics on scientific computing @ UO}
+  {July 2025 --- \Ongoing}
+\cvservice{Sub-reviewer}{International Conf. for HPC, Networking, Storage, and
+  Analysis (SC)}{June 2025}
+\cvservice{Co-chair}{AMD MI300A Workshop}{February 2025}[Eugene, Oregon]
+\cvservice{Sub-reviewer}{ACM International Conference on Supercomputing}{January 2025}
+\cvservice{Sub-reviewer}{International Conference on Parallel Processing}{June 2024}
+\cvservice{Student Appointee}{Graduate Education Committee, Department of CS}
+  {August 2023 --- \Ongoing}[Eugene, Oregon]
+\cvservice{Department Steward}{Graduate Teaching Fellow Federation}
+  {September 2022 --- \Ongoing}[Eugene, Oregon]
+\cvservice{Student Volunteer}{Supercomputing conference}{November 2022}
+  [St. Louis, Missouri]
+\cvservice{Student Mentor}{Oregon SAIL Outreach Program}{September 2022}
+  [Eugene, Oregon]
+
+\end{document}
