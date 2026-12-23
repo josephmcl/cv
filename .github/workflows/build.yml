@@ -1,19 +1,22 @@
-name: Build CV
+name: Build and Update PDF Release
 
 on:
   push:
-  pull_request:
-  workflow_dispatch:   # adds a "Run workflow" button in the Actions tab
+    branches:
+      - main
 
-permissions:
-  contents: read
+concurrency: release   # quick successive pushes take turns
 
 jobs:
-  build:
+  build_and_release:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    permissions:
+      contents: write
+
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout code
+        uses: actions/checkout@v7
 
       - name: Install LaTeX
         run: |
@@ -33,9 +36,12 @@ jobs:
             exit 1
           fi
 
-      - name: Upload cv.pdf
-        uses: actions/upload-artifact@v7
-        with:
-          path: cv.pdf
-          archive: false          # download the PDF itself, not a zip
-          if-no-files-found: error
+      - name: Upload PDF to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Replace the 'latest' release. --cleanup-tag also removes the old tag,
+          # so the new one points at this commit.
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest cv.pdf --target "$GITHUB_SHA" \
+            --title "Latest CV" --notes "Automated build from latest push."
