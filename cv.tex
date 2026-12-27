@@ -66,7 +66,7 @@
 \usepackage{enumitem}
 \newlist{cvbullets}{itemize}{1}
 \setlist[cvbullets]{
-  label={\raisebox{2.4bp}{\fontsize{7bp}{7bp}\selectfont\textbullet}},
+  label={\raisebox{-0.9bp}{\fontsize{10bp}{10bp}\selectfont\textbullet}},
   leftmargin=\cvindent, labelwidth=\cvindent, labelsep=0pt, align=left,
   nosep, before={\fontsize{10bp}{11bp}\selectfont\raggedright},
   beginpenalty=10000, midpenalty=10000}
@@ -139,7 +139,7 @@
 \vspace*{-60.4bp}
 {\cvnamefont\fontsize{22bp}{22bp}\selectfont Joseph McLaughlin\par}
 \vspace{2.8bp}
-Computer science PhD candidate.\par
+Computer science PhD candidate working on mixed-precision algorithms and error analysis.\par
 \vspace{9.8bp}
 \cvlabel{Contact}\hfill
 \href{mailto:josephmcl@protonmail.ch}{josephmcl@protonmail.ch}\hspace{19bp}%
@@ -149,33 +149,46 @@ Computer science PhD candidate.\par
 
 \cvsection{Publications}
 
-\cvpub{\textbf{McLaughlin J.}, Choi J., \textbf{Error-Explicit Low-Precision
-  Factorizations for Iterative Refinement}. High-Accuracy Computing on
+\cvpub{\textbf{McLaughlin J.}, Choi J., Error-Explicit Low-Precision
+  Factorizations for Iterative Refinement. \textit{High-Accuracy Computing on
   Low-Precision Hardware (HCLH'26), SC26: The International Conference for High
-  Performance Computing, Networking, Storage and Analysis. Chicago, IL, USA.
-  2026 November 15---20.}
+  Performance Computing, Networking, Storage and Analysis}. Chicago, IL, USA.
+  2026~November~\mbox{15---20}.}
 
-\cvpub{\textbf{McLaughlin J.}, Erickson B., Choi J., \textbf{A Task Parallel
-  Algorithm for Fast Hybridized PDE Solvers.} 32nd International European
-  Conference on Parallel and Distributed Computing (Euro-Par 2026), Pisa, Italy,
+\cvpub{\textbf{McLaughlin J.}, Erickson B., Choi J., A Task Parallel
+  Algorithm for Fast Hybridized PDE Solvers. \textit{32nd International European
+  Conference on Parallel and Distributed Computing (Euro-Par 2026)}, Pisa, Italy,
   24---28 August, 2026.}
 
-\cvpub{\textbf{McLaughlin J.}, Choi J., Durairajan R., \textbf{×Grid: A
-  Location-oriented Topology Design for LEO Satellites.} LEO-NET 2023---1st
-  International Workshop on LEO Networking and Communication at ACM MobiCom 2023,
+\cvpub{\textbf{McLaughlin J.}, Choi J., Durairajan R., ×Grid: A
+  Location-oriented Topology Design for LEO Satellites. \textit{\mbox{LEO-NET} 2023---1st
+  International Workshop on LEO Networking and Communication at ACM MobiCom 2023},
   Madrid, Spain, 2---3 October, 2023}
 
-\cvpub{\textbf{McLaughlin, J.}, Young M., Rockcastle S., \textbf{Fine-grained
-  measurement of the indoor built environment with robotic vacuum cleaners},
-  BS2021---17th International Conference of the International Building Performance
-  Simulation Association. Bruges, 1---3 September, 2021}
+\cvpub{\textbf{McLaughlin, J.}, Young M., Rockcastle S., Fine-grained
+  measurement of the indoor built environment with robotic vacuum cleaners,
+  \textit{BS2021---17th International Conference of the International Building Performance
+  Simulation Association}. Bruges, 1---3 September, 2021}
 
 \cvpub{Flores J., Fuentes R., \textbf{McLaughlin, J.}, Novitzky K., Schofield S.,
-  Springel A., Tal S., \textbf{Pipeline Trees - An Auxiliary Tool in the Creation
-  of Time Series Pipelines}, ITISE2021, International Conference on Time Series
-  and Forecasting, 19---21 July, 2021}
+  Springel A., Tal S., Pipeline Trees - An Auxiliary Tool in the Creation
+  of Time Series Pipelines, \textit{ITISE2021, International Conference on Time Series
+  and Forecasting}, 19---21 July, 2021}
 
 \cvsection{Technical Work}
+
+\cvpub{\textbf{McLaughlin J.}, Holton W., Choi J., Just Enough Accuracy for
+  Iterative Refinement, arXiv preprint
+  \href{https://arxiv.org/abs/2612.31671}{arXiv:2612.31671}, December 2026.}
+
+\cvpub{\textbf{McLaughlin J.}, Holton W., Choi J., Very Low-Precision
+  Preconditioners for Least Squares on GPUs, arXiv preprint
+  \href{https://arxiv.org/abs/2612.12467}{arXiv:2612.12467}, December 2026.
+  Under review.}
+
+% Described, not titled, during double-blind review; add the title after decisions.
+\cvpub{Hogan K., Soh Y., \textbf{McLaughlin J.}, Phipps E., Kannan R., Choi J.,
+  Manuscript on performance-portable tensor computations, 2026. Under review.}
 
 \cvpub{\textbf{McLaughlin J.}, The Role of Matrix Structure on PDE Solver
   Performance, Technical report (Area Exam for advancement to candidacy),
@@ -192,8 +205,8 @@ Computer science PhD candidate.\par
 \cvsection{Education}
 
 \cvdegree{PhD}{Computer Science, University of Oregon}{September 2021 --- \Ongoing}
-  {Advised by Jee W. Choi. Focus in parallel algorithms, heterogenous computing,
-   numerical methods.}
+  {Advised by Jee W. Choi. Focus in mixed-precision numerical methods, error
+   analysis, parallel algorithms.}
 
 \cvdegree{MS}{Computer Science, University of Oregon}{June 2021}
   {Focus in parallel algorithms, autonomous sensing, compiler design.\\
@@ -211,20 +224,20 @@ Computer science PhD candidate.\par
   \item Designed and implemented tensor decomposition methods on GPU tensor cores.
 \end{cvjob}
 
-\begin{cvjob}{Intern Research Appointee}{Los Alamos National Laboratories}
+\begin{cvjob}{Intern Research Appointee}{Los Alamos National Laboratory}
              {June 2024 --- August 2024}{Remote}
   \item Optimized scientific software for the Department of Energy's newest
         supercomputer, El Capitan.
   \item Designed performance models for scientific applications for
         state-of-the-art chip designs.
-  \item Achieved a 50\% speedup on El Capitan and a 2x speedup conventional
-        discreet GPUs.
+  \item Achieved a 50\% speedup on El Capitan and a 2x speedup on conventional
+        discrete GPUs.
 \end{cvjob}
 
-\begin{cvjob}{Intern Research Appointee}{Lawrence Livermore National Laboratories}
+\begin{cvjob}{Intern Research Appointee}{Lawrence Livermore National Laboratory}
              {June 2023 --- September 2023}{Livermore, California}
   \item Implemented numerical ALE models targeting X-ray ground-coupling for
-        asteroid defence applications.
+        asteroid defense applications.
   \item Determined optimal conditions of experimental parameters in X-ray
         ground-coupling simulations and proposed new directions for future models.
   \item Conducted and presented research on the runtime performance of particular
@@ -246,8 +259,8 @@ Computer science PhD candidate.\par
 \cvrow{Phillip Seeley Graduate Fellowship, University of Oregon.}{June 2026.}
 \cvrow{Lorry I. Lokey Interdisciplinary Science Dissertation Award, University of
   Oregon.}{January 2026.}
-\cvrow{XCP Parallel Computing Fellow, Los Alamos National Laboratories.}{June 2024.}
-\cvrow{David Moursund Graduate Scholarship, Univeristy of Oregon.}{April 2023.}
+\cvrow{XCP Parallel Computing Fellow, Los Alamos National Laboratory.}{June 2024.}
+\cvrow{David Moursund Graduate Scholarship, University of Oregon.}{April 2023.}
 
 \cvsection{Teaching}
 
@@ -277,7 +290,7 @@ Computer science PhD candidate.\par
   \item Bootstrapped an initial software product on a team of two, including
         frontend/backend APIs, database models, and high-performance simulation
         software.
-  \item Deployed software product on AWS with Kubernetes and through a Gitlab CI/CD.
+  \item Deployed software product on AWS with Kubernetes and through a GitLab CI/CD.
   \item Implemented high-performance simulations of satellite orbits in C++ and CUDA.
   \item Interviewed and onboarded candidates for engineering roles.
 \end{cvjob}
@@ -291,7 +304,7 @@ Computer science PhD candidate.\par
         new-product development group.
 \end{cvjob}
 
-\cvsection{Service}
+\cvsection{Peer Review}
 
 \cvservice{Reviewer}{ACM Transactions on Architecture and Code Optimization (TACO)}
   {December 2026}
@@ -299,13 +312,21 @@ Computer science PhD candidate.\par
   (IPDPS)}{November 2026}
 \cvservice{Reviewer}{ACM Transactions on Architecture and Code Optimization (TACO)}
   {May 2026}
+\cvservice{Sub-reviewer}{International Conference for HPC, Networking, Storage, and
+  Analysis (SC)}{June 2025}
+\cvservice{Sub-reviewer}{ACM International Conference on Supercomputing (ICS)}
+  {January 2025}
+\cvservice{Sub-reviewer}{International Conference on Parallel Processing (ICPP)}
+  {June 2024}
+
+\cvsection{Organizing}
+
 \cvservice{Co-organizer}{Reading group; topics on scientific computing @ UO}
   {July 2025 --- \Ongoing}
-\cvservice{Sub-reviewer}{International Conf. for HPC, Networking, Storage, and
-  Analysis (SC)}{June 2025}
 \cvservice{Co-chair}{AMD MI300A Workshop}{February 2025}[Eugene, Oregon]
-\cvservice{Sub-reviewer}{ACM International Conference on Supercomputing}{January 2025}
-\cvservice{Sub-reviewer}{International Conference on Parallel Processing}{June 2024}
+
+\cvsection{Service}
+
 \cvservice{Student Appointee}{Graduate Education Committee, Department of CS}
   {August 2023 --- \Ongoing}[Eugene, Oregon]
 \cvservice{Department Steward}{Graduate Teaching Fellow Federation}
